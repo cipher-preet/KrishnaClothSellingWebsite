@@ -4,8 +4,15 @@ import { useState } from "react";
 import { Heart, ShoppingBag, Search, Menu, X } from "lucide-react";
 import Link from "next/link";
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+
+  const totalQty = cartItems.reduce((acc, item) => acc + item.qty, 0);
 
   return (
     <div className="w-full sticky top-0 z-50">
@@ -43,7 +50,16 @@ export default function Navbar() {
           <div className="flex items-center gap-4 md:gap-5 text-gray-700">
             <Search className="w-5 h-5 cursor-pointer hover:text-[#8B2C2C]" />
             <Heart className="w-5 h-5 cursor-pointer hover:text-[#8B2C2C]" />
-            <ShoppingBag className="w-5 h-5 cursor-pointer hover:text-[#8B2C2C]" />
+
+            <Link href="/cart" className="relative">
+              <ShoppingBag className="w-5 h-5 cursor-pointer hover:text-[#8B2C2C]" />
+
+              {totalQty > 0 && (
+                <span className="absolute -top-2 -right-2 bg-[#8B2C2C] text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
+                  {totalQty}
+                </span>
+              )}
+            </Link>
           </div>
         </div>
       </div>
@@ -86,6 +102,14 @@ export default function Navbar() {
                 {item}
               </Link>
             ))}
+
+            <Link
+              href="/cart"
+              onClick={() => setIsOpen(false)}
+              className="text-sm font-medium text-[#8B2C2C]"
+            >
+              Cart ({totalQty})
+            </Link>
           </div>
         </div>
       </div>

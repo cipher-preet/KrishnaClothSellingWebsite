@@ -6,6 +6,9 @@ import { useState } from "react";
 import { Heart } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/redux/slices/cartSlice";
+
 const products = [
   { id: 1, name: "Silk Kurti Set", price: "₹1200", img: category },
   { id: 2, name: "Floral Kurti", price: "₹999", img: category },
@@ -59,10 +62,24 @@ function ProductCard({ item }: any) {
   const [selectedSize, setSelectedSize] = useState("M");
 
   const router = useRouter();
+  const dispatch = useDispatch();
+
   const sizes = ["S", "M", "L", "XL"];
 
   const handleAdd = (e: any) => {
     e.stopPropagation();
+
+    dispatch(
+      addToCart({
+        id: item.id,
+        name: item.name,
+        price: Number(item.price.replace("₹", "")),
+        img: item.img,
+        size: selectedSize,
+        qty: 1,
+      }),
+    );
+
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
   };

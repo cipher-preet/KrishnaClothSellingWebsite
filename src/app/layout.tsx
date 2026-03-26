@@ -1,8 +1,11 @@
+import ReduxProvider from "@/redux/ReduxProvider";
+import { Provider } from "react-redux";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import "./globals.css";
 
 import { Inter, Playfair_Display } from "next/font/google";
+import { store } from "@/redux/store";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,9 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <ReduxProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </ReduxProvider>
       </body>
     </html>
   );
