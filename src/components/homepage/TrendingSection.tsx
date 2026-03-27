@@ -56,7 +56,7 @@ export default function TrendingSection() {
   );
 }
 
-function ProductCard({ item }: any) {
+export function ProductCard({ item }: any) {
   const [added, setAdded] = useState(false);
   const [showSizes, setShowSizes] = useState(false);
   const [selectedSize, setSelectedSize] = useState("M");
@@ -124,7 +124,7 @@ function ProductCard({ item }: any) {
               onClick={(e) => e.stopPropagation()}
               className="bg-white/95 backdrop-blur-md rounded-xl p-3 shadow-md"
             >
-              <p className="text-[11px] text-gray-500 mb-2 text-center">
+              <p className="text-[10px] sm:text-[11px] text-gray-500 mb-2 text-center">
                 Select Size
               </p>
 
@@ -133,12 +133,8 @@ function ProductCard({ item }: any) {
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] border transition
-                    ${
-                      selectedSize === size
-                        ? "bg-black text-white"
-                        : "hover:border-black"
-                    }`}
+                    className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] border transition
+  ${selectedSize === size ? "bg-black text-white" : "hover:border-black"}`}
                   >
                     {size}
                   </button>
@@ -147,7 +143,7 @@ function ProductCard({ item }: any) {
 
               <button
                 onClick={handleAdd}
-                className="mt-3 w-full py-1.5 rounded-full text-[11px] bg-black text-white hover:scale-[1.02] transition"
+                className="mt-2 sm:mt-3 w-full py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] bg-black text-white hover:scale-[1.02] transition"
               >
                 {added ? "Added ✓" : "Add to Cart"}
               </button>
@@ -157,16 +153,20 @@ function ProductCard({ item }: any) {
       </div>
 
       <div className="flex flex-col px-3 pb-4 space-y-1.5">
-        <p className="text-[13px] font-medium text-[#2c2c2c] line-clamp-1">
+        <p className="text-[12px] sm:text-[13px] font-medium text-[#2c2c2c] line-clamp-1">
           {item.name}
         </p>
 
         <div className="flex items-center gap-2 text-sm">
-          <span className="text-[#8B2C2C] font-semibold">{item.price}</span>
+          <span className="text-[#8B2C2C] font-semibold text-[13px] sm:text-sm">
+            {item.price}
+          </span>
           <span className="text-gray-400 line-through text-xs">₹2200</span>
         </div>
 
-        <div className="text-[11px] text-gray-500">⭐ 4.8 (120)</div>
+        <div className="text-[10px] sm:text-[11px] text-gray-500">
+          ⭐ 4.8 (120)
+        </div>
       </div>
     </div>
   );

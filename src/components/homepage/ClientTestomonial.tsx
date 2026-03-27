@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import category from "../../../public/lib/krishna-dress-DJoww8Ne.jpg";
 
 const categories = [
@@ -37,6 +38,10 @@ const testimonials = [
 ];
 
 export default function CategoryAndTestimonials() {
+  const router = useRouter();
+
+  const getSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
+
   return (
     <div className="w-full bg-linear-to-b from-[#f9f6f2] to-white py-4 px-4 md:px-12 lg:px-24">
       <div className="mb-28">
@@ -50,7 +55,12 @@ export default function CategoryAndTestimonials() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="relative md:col-span-2 h-105 rounded-[30px] overflow-hidden group cursor-pointer">
+          <div
+            onClick={() =>
+              router.push(`/category/${getSlug(categories[0].name)}`)
+            }
+            className="relative md:col-span-2 h-105 rounded-[30px] overflow-hidden group cursor-pointer"
+          >
             <Image
               src={categories[0].img}
               alt={categories[0].name}
@@ -74,6 +84,7 @@ export default function CategoryAndTestimonials() {
             {categories.slice(1, 3).map((cat, i) => (
               <div
                 key={i}
+                onClick={() => router.push(`/category/${getSlug(cat.name)}`)}
                 className="relative h-50 rounded-3xl overflow-hidden group cursor-pointer"
               >
                 <Image
@@ -97,6 +108,7 @@ export default function CategoryAndTestimonials() {
           {categories.slice(3).map((cat, i) => (
             <div
               key={i}
+              onClick={() => router.push(`/category/${getSlug(cat.name)}`)}
               className="relative h-55 rounded-3xl overflow-hidden group cursor-pointer"
             >
               <Image
