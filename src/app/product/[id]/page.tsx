@@ -20,14 +20,8 @@ export default function ProductPage() {
 
   return (
     <div className="bg-[#f7f3ef] min-h-screen">
-
-      {/* ================= MAIN ================= */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 grid lg:grid-cols-2 gap-16">
-
-        {/* ===== LEFT IMAGE ===== */}
         <div className="flex gap-4">
-
-          {/* Thumbnails */}
           <div className="flex flex-col gap-3">
             {images.map((img, i) => (
               <div
@@ -45,8 +39,7 @@ export default function ProductPage() {
             ))}
           </div>
 
-          {/* Main Image */}
-          <div className="relative flex-1 h-[550px] rounded-[32px] overflow-hidden shadow-lg">
+          <div className="relative flex-1 h-137.5 rounded-4xl overflow-hidden shadow-lg">
             <Image
               src={selectedImage}
               alt="product"
@@ -56,9 +49,7 @@ export default function ProductPage() {
           </div>
         </div>
 
-        {/* ===== RIGHT INFO ===== */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-[32px] p-8 shadow-xl space-y-6">
-
+        <div className="bg-white/80 backdrop-blur-xl rounded-4xl p-8 shadow-xl space-y-6">
           <h1 className="text-3xl md:text-4xl font-semibold text-[#2d1f1a]">
             Elegant Anarkali Kurti
           </h1>
@@ -68,13 +59,11 @@ export default function ProductPage() {
             <span className="text-gray-500">(120 reviews)</span>
           </div>
 
-          {/* Price */}
           <div className="flex items-center gap-4">
             <span className="text-3xl font-bold text-[#8B2C2C]">₹1,999</span>
             <span className="text-gray-400 line-through">₹2,999</span>
           </div>
 
-          {/* Size */}
           <div>
             <p className="text-sm mb-2 font-medium">Select Size</p>
             <div className="flex gap-3">
@@ -95,7 +84,6 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {/* CTA */}
           <div className="flex flex-col gap-3 pt-4">
             <button className="bg-black text-white py-3 rounded-full text-sm hover:scale-[1.02] transition">
               Add to Cart
@@ -105,36 +93,31 @@ export default function ProductPage() {
             </button>
           </div>
 
-          {/* Trust */}
-         <div className="pt-6 border-t grid grid-cols-2 gap-4">
+          <div className="pt-6 border-t grid grid-cols-2 gap-4">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <FiTruck className="text-lg text-[#8B2C2C]" />
+              <span>Free Delivery</span>
+            </div>
 
-  <div className="flex items-center gap-2 text-sm text-gray-600">
-    <FiTruck className="text-lg text-[#8B2C2C]" />
-    <span>Free Delivery</span>
-  </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <FiRefreshCw className="text-lg text-[#8B2C2C]" />
+              <span>Easy Returns</span>
+            </div>
 
-  <div className="flex items-center gap-2 text-sm text-gray-600">
-    <FiRefreshCw className="text-lg text-[#8B2C2C]" />
-    <span>Easy Returns</span>
-  </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <FiShield className="text-lg text-[#8B2C2C]" />
+              <span>Secure Payment</span>
+            </div>
 
-  <div className="flex items-center gap-2 text-sm text-gray-600">
-    <FiShield className="text-lg text-[#8B2C2C]" />
-    <span>Secure Payment</span>
-  </div>
-
-  <div className="flex items-center gap-2 text-sm text-gray-600">
-    <FiStar className="text-lg text-[#8B2C2C]" />
-    <span>Premium Quality</span>
-  </div>
-
-</div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <FiStar className="text-lg text-[#8B2C2C]" />
+              <span>Premium Quality</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ================= TABS ================= */}
       <div className="max-w-4xl mx-auto px-4 md:px-8">
-
         {/* Tabs */}
         <div className="flex justify-center gap-8 border-b mb-8">
           {[
@@ -155,7 +138,6 @@ export default function ProductPage() {
           ))}
         </div>
 
-        {/* Content */}
         {activeTab === "desc" && (
           <p className="text-center text-gray-600 leading-relaxed">
             Crafted with premium breathable fabric, this Anarkali kurti offers
@@ -178,7 +160,6 @@ export default function ProductPage() {
         )}
       </div>
 
-      {/* ================= SIMILAR ================= */}
       <div className="mt-20">
         <TrendingSection />
       </div>
